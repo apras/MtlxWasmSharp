@@ -1,0 +1,197 @@
+# CI for MtlxWasmSharp.
+#
+# Job 1 (build-module, Linux): rebuild both WASM modules from
+# source -- pinned Emscripten + the pinned MaterialX tag (cloned
+# fresh; src-mtlx/ is not part of this repo) -- and upload them as
+# an artifact. The MaterialX install prefixes (install-mtlx/,
+# install-full/) are cached with an exact-match key (no
+# restore-keys: the build scripts skip the MaterialX build when an
+# install prefix exists, so a stale prefix built from different
+# inputs must never be reused silently).
+#
+# Job 2 (test, Linux): download that exact artifact and run the
+# full local gate, ./run-tests.sh -- the Python-wheel oracle, the
+# spike regression against both modules, the generated-API suite
+# (26 checks), and the module auto-discovery scenarios. The oracle
+# environment is a venv with the official MaterialX wheel, created
+# on the fly (oracle/venv is gitignored).
+#
+# Linux only: the module is platform-independent Wasm and the
+# library targets .NET 10; Windows/macOS hosting is exercised by
+# consumers (e.g. the graph editor) rather than by this workflow.
+name: CI
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "src/**"
+      - "tests/**"
+      - "host/**"
+      - "native/**"
+      - "generator/**"
+      - "generated/**"
+      - "oracle/**"
+      - "build.sh"
+      - "build-backends.sh"
+      - "build-full.sh"
+      - "generate.sh"
+      - "run-tests.sh"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "src/**"
+      - "tests/**"
+      - "host/**"
+      - "native/**"
+      - "generator/**"
+      - "generated/**"
+      - "oracle/**"
+      - "build.sh"
+      - "build-backends.sh"
+      - "build-full.sh"
+      - "generate.sh"
+      - "run-tests.sh"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+    inputs:
+      bust_cache:
+        description: "Append to cache keys to force a cold rebuild (any string)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EMSDK_VERSION: "7.0.5"
+  MATERIALX_VERSION: "v1.39.5"
+
+jobs:
+  build-module:
+    name: Build WASM modules (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Emscripten
+        uses: emscripten-core/setup-emsdk@v14
+        with:
+          version: ${{ env.EMSDK_VERSION }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # build-full.sh compresses the module with python3-brotli.
+      - name: Install Python brotli
+        run: pip install brotli
+
+      # src-mtlx/ is a separate checkout (gitignored here); CI
+      # fetches the pinned tag so the build is reproducible.
+      - name: Fetch MaterialX ${{ env.MATERIALX_VERSION }}
+        run: >-
+          git clone --depth 1 --branch ${{ env.MATERIALX_VERSION }}
+          https://github.com/AcademySoftwareFoundation/MaterialX.git src-mtlx
+
+      # Exact match only. Any build-script or version change must
+      # miss. The release workflow uses the same key (without the
+      # bust_cache suffix, which is empty outside manual CI runs).
+      - name: Cache MaterialX install prefixes
+        uses: actions/cache@v4
+        with:
+          path: |
+            install-mtlx
+            install-full
+          key: >-
+            materialx-${{ env.MATERIALX_VERSION }}-emsdk-${{ env.EMSDK_VERSION }}-${{
+            hashFiles('build.sh', 'build-backends.sh', 'build-full.sh') }}${{ inputs.bust_cache }}
+
+      - name: Build spike module (out/mtlx.wasm)
+        run: |
+          set -o pipefail
+          bash build.sh 2>&1 | tee build-spike.log
+
+      - name: Build full module (out-full/mtlx.wasm)
+        run: |
+          set -o pipefail
+          bash build-full.sh 2>&1 | tee build-full.log
+
+      # Logs need a login to read; on failure, mirror the tail of
+      # the build logs into check annotations (readable via the API).
+      - name: Surface build logs on failure
+        if: failure()
+        run: |
+          for f in build-spike.log build-full.log; do
+            [ -f "$f" ] || continue
+            tail -n 30 "$f" | sed "s/%/%25/g" | cut -c1-230 | \
+              while IFS= read -r line; do printf "::error::%s\n" "$line"; done
+          done
+
+      - name: Upload module artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mtlx-wasm
+          path: |
+            out/mtlx.wasm
+            out-full/mtlx.wasm
+            out-full/mtlx.wasm.br
+          if-no-files-found: error
+          retention-days: 14
+
+  test:
+    name: Test suite (Linux)
+    needs: build-module
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # The artifact's files land at its root (the upload paths'
+      # LCA is the repo root), restoring out/ and out-full/.
+      - name: Download module artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mtlx-wasm
+
+      # The oracle script reads the MaterialX libraries from the
+      # source tree, so the test job needs the checkout too.
+      - name: Fetch MaterialX ${{ env.MATERIALX_VERSION }}
+        run: >-
+          git clone --depth 1 --branch ${{ env.MATERIALX_VERSION }}
+          https://github.com/AcademySoftwareFoundation/MaterialX.git src-mtlx
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Create oracle environment (official wheel)
+        run: |
+          python3 -m venv oracle/venv
+          oracle/venv/bin/pip install "MaterialX==1.39.5"
+
+      - name: Run full test gate (run-tests.sh)
+        run: |
+          set -o pipefail
+          bash run-tests.sh 2>&1 | tee run-tests.log
+
+      - name: Surface test log on failure
+        if: failure()
+        run: |
+          [ -f run-tests.log ] || exit 0
+          grep -E "\[FAIL\]|error|Error" run-tests.log | head -n 8 | \
+            sed "s/%/%25/g" | cut -c1-230 | \
+            while IFS= read -r line; do printf "::error::%s\n" "$line"; done
+          tail -n 10 run-tests.log | sed "s/%/%25/g" | cut -c1-230 | \
+            while IFS= read -r line; do printf "::error::%s\n" "$line"; done
