@@ -1,0 +1,1732 @@
+{
+  "classes": {
+    "targets": 153,
+    "generated": 130,
+    "excluded": 23
+  },
+  "methods": {
+    "total": 1478,
+    "generated": 1150,
+    "excluded": 329
+  },
+  "ctors_generated": 86,
+  "free_functions": {
+    "total": 65,
+    "generated": 54,
+    "excluded": 11
+  },
+  "enums": 6,
+  "exports": 1457,
+  "exclusions": [
+    {
+      "class": "AggregateTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "AggregateTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ClosureCompoundNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ClosureCompoundNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ClosureLayerNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ClosureLayerNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "Color3",
+      "method": "linearToSrgb",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Color3",
+      "method": "srgbToLinear",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "ColorManagementSystem",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ColorSpaceTransform",
+      "method": "operator==",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ColorSpaceTransform",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ColorSpaceTransform",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "CompoundNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "CompoundNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "CompoundNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "CompoundNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ConvolutionNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ConvolutionNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "CustomCodeNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "CustomCodeNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "DefaultColorManagementSystem",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "DistributeLayerOverMixRefactor",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "DistributeLayerOverMixRefactor",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "Edge",
+      "method": "operator==",
+      "reason": "operator-based graph iterator; traversal returns collections instead"
+    },
+    {
+      "class": "Edge",
+      "method": "operator!=",
+      "reason": "operator-based graph iterator; traversal returns collections instead"
+    },
+    {
+      "class": "Edge",
+      "method": "operator<",
+      "reason": "operator-based graph iterator; traversal returns collections instead"
+    },
+    {
+      "class": "Edge",
+      "method": "operator bool",
+      "reason": "operator-based graph iterator; traversal returns collections instead"
+    },
+    {
+      "class": "Edge",
+      "method": "getDownstreamElement",
+      "reason": "operator-based graph iterator; traversal returns collections instead"
+    },
+    {
+      "class": "Edge",
+      "method": "getConnectingElement",
+      "reason": "operator-based graph iterator; traversal returns collections instead"
+    },
+    {
+      "class": "Edge",
+      "method": "getUpstreamElement",
+      "reason": "operator-based graph iterator; traversal returns collections instead"
+    },
+    {
+      "class": "Edge",
+      "method": "getName",
+      "reason": "operator-based graph iterator; traversal returns collections instead"
+    },
+    {
+      "class": "Edge",
+      "method": "operator=",
+      "reason": "operator-based graph iterator; traversal returns collections instead"
+    },
+    {
+      "class": "Element",
+      "method": "operator==",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "Element",
+      "method": "operator!=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "Element",
+      "method": "getSelf",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Element",
+      "method": "getParent",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Element",
+      "method": "getRoot",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Element",
+      "method": "getDocument",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Element",
+      "method": "traverseTree",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "Element",
+      "method": "traverseGraph",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "Element",
+      "method": "getUpstreamEdge",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "Element",
+      "method": "traverseInheritance",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "ElementEquivalenceOptions",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "EsslShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "EsslShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "EsslSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "EsslSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "Exception",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "Exception",
+      "method": "what",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionFileMissing",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionFileMissing",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionFoundCycle",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionFoundCycle",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionOrphanedElement",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionOrphanedElement",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionParseError",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionParseError",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionShaderGenError",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionShaderGenError",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionTypeError",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "ExceptionTypeError",
+      "method": "operator=",
+      "reason": "exception type; native exceptions surface as MxException"
+    },
+    {
+      "class": "FilePath",
+      "method": "FilePath (ctor)",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "FilePath",
+      "method": "operator==",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "FilePath",
+      "method": "operator!=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "FilePath",
+      "method": "operator basic_string",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "FilePath",
+      "method": "operator/",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "FilePath",
+      "method": "operator[]",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "FilePath",
+      "method": "operator[]",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "FilePath",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "FileSearchPath",
+      "method": "operator[]",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "FileSearchPath",
+      "method": "operator[]",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "FileSearchPath",
+      "method": "begin",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "FileSearchPath",
+      "method": "begin",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "FileSearchPath",
+      "method": "end",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "FileSearchPath",
+      "method": "end",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "FileSearchPath",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "FileSearchPath",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GenContext",
+      "method": "getOptions",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "GenContext",
+      "method": "setApplicationVariableHandler",
+      "reason": "parameter 'handler': callback (std::function)"
+    },
+    {
+      "class": "GenContext",
+      "method": "getApplicationVariableHandler",
+      "reason": "return: callback (std::function)"
+    },
+    {
+      "class": "GenContext",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GenContext",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GenMdlOptions",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GenMdlOptions",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GenOptions",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GenUserData",
+      "method": "getSelf",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "GenUserData",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GeomPath",
+      "method": "operator==",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GeomPath",
+      "method": "operator!=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GeomPath",
+      "method": "operator basic_string",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GeomPath",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GlslResourceBindingContext",
+      "method": "emitStructuredResourceBindings",
+      "reason": "base 4-param signature is hidden by the 5-param override"
+    },
+    {
+      "class": "GlslResourceBindingContext",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GlslResourceBindingContext",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GlslShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GlslShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GlslStructTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GlslStructTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GlslSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GlslSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "GraphElement",
+      "method": "flattenSubgraphs",
+      "reason": "parameter 'filter': callback (std::function)"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "operator==",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "operator!=",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "operator*",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "operator++",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "getDownstreamElement",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "getConnectingElement",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "getUpstreamElement",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "getUpstreamIndex",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "getElementDepth",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "getNodeDepth",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "setPruneSubgraph",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "getPruneSubgraph",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "begin",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "end",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "GraphIterator",
+      "method": "operator=",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "HeightToNormalNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "HeightToNormalNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ImageNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ImageNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "InheritanceIterator",
+      "method": "operator==",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "InheritanceIterator",
+      "method": "operator!=",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "InheritanceIterator",
+      "method": "operator*",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "InheritanceIterator",
+      "method": "operator++",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "InheritanceIterator",
+      "method": "begin",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "InheritanceIterator",
+      "method": "end",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "InheritanceIterator",
+      "method": "operator=",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "LayerableNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "LinearUnitConverter",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MaterialNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MaterialNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MaterialNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MaterialNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "Matrix33",
+      "method": "getTranspose",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix33",
+      "method": "getDeterminant",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix33",
+      "method": "getAdjugate",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix33",
+      "method": "getInverse",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix33",
+      "method": "multiply",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix33",
+      "method": "transformPoint",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix33",
+      "method": "transformVector",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix33",
+      "method": "transformNormal",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix33",
+      "method": "createTranslation",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix33",
+      "method": "createScale",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix33",
+      "method": "createRotation",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "getTranspose",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "getDeterminant",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "getAdjugate",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "getInverse",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "multiply",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "transformPoint",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "transformVector",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "transformNormal",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "createTranslation",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "createScale",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "createRotationX",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "createRotationY",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Matrix44",
+      "method": "createRotationZ",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "MdlShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MdlShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MdlStructTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MdlStructTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MdlSyntax",
+      "method": "replaceSourceCodeMarkers",
+      "reason": "parameter 'lambda': callback (std::function)"
+    },
+    {
+      "class": "MdlSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MdlSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MslResourceBindingContext",
+      "method": "emitStructuredResourceBindings",
+      "reason": "base 4-param signature is hidden by the 5-param override"
+    },
+    {
+      "class": "MslResourceBindingContext",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MslResourceBindingContext",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MslShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MslShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MslSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MslSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "Node",
+      "method": "getUpstreamEdge",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "NodeElisionRefactor",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "NodeElisionRefactor",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "NopNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "NopNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "OcioColorManagementSystem",
+      "method": "",
+      "reason": "guarded by MATERIALX_BUILD_OCIO, which is off in this build (OCIO not installed)"
+    },
+    {
+      "class": "OslNetworkShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "OslNetworkShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "OslNetworkSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "OslNetworkSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "OslShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "OslShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "OslSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "OslSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "OsoNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "OsoNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "Output",
+      "method": "getUpstreamEdge",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "PremultipliedBsdfAddRefactor",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "PremultipliedBsdfAddRefactor",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ScalarTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ScalarTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ScopedSetVariableName",
+      "method": "operator=",
+      "reason": "RAII scope guard, not a host-side object"
+    },
+    {
+      "class": "Shader",
+      "method": "getStage",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Shader",
+      "method": "getStage",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Shader",
+      "method": "getGraph",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Shader",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderGenerator",
+      "method": "registerImplementation",
+      "reason": "parameter 'creator': unknown type 'CreatorFunction<ShaderNodeImpl>'"
+    },
+    {
+      "class": "ShaderGenerator",
+      "method": "registerImplementation",
+      "reason": "parameter 'creator': unknown type 'CreatorFunction<ShaderNodeImpl>'"
+    },
+    {
+      "class": "ShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderGraph",
+      "method": "getNode",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderGraph",
+      "method": "getInputSocket",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderGraph",
+      "method": "getOutputSocket",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderGraph",
+      "method": "getInputSocket",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderGraph",
+      "method": "getOutputSocket",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderGraph",
+      "method": "addInputSocket",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderGraph",
+      "method": "addOutputSocket",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderGraph",
+      "method": "traverseUpstream",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "ShaderGraph",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderGraphEdge",
+      "method": "operator==",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderGraphEdge",
+      "method": "operator!=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderGraphEdge",
+      "method": "operator<",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderGraphEdgeIterator",
+      "method": "operator==",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "ShaderGraphEdgeIterator",
+      "method": "operator!=",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "ShaderGraphEdgeIterator",
+      "method": "operator*",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "ShaderGraphEdgeIterator",
+      "method": "operator++",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "ShaderGraphEdgeIterator",
+      "method": "begin",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "ShaderGraphEdgeIterator",
+      "method": "end",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "ShaderGraphEdgeIterator",
+      "method": "operator=",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "ShaderGraphRefactor",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderInput",
+      "method": "getConnection",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderInput",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderInput",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderMetadata",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderMetadata",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderMetadataRegistry",
+      "method": "findMetadata",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderMetadataRegistry",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderMetadataRegistry",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderNode",
+      "method": "getInput",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderNode",
+      "method": "getOutput",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderNode",
+      "method": "getInput",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderNode",
+      "method": "getOutput",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderNode",
+      "method": "getMetadata",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderNodeImpl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderOutput",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderOutput",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderPort",
+      "method": "getNode",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderPort",
+      "method": "getMetadata",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderPort",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderPort",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderStage",
+      "method": "getUniformBlock",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderStage",
+      "method": "getInputBlock",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderStage",
+      "method": "getOutputBlock",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderStage",
+      "method": "getConstantBlock",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "ShaderTranslator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "ShaderTranslator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SlangShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SlangShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SlangShaderGenerator",
+      "method": "requiresLighting (inherited)",
+      "reason": "redeclared protected in SlangShaderGenerator; the extractor record carries the base class's public access"
+    },
+    {
+      "class": "SlangStructTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SlangStructTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SlangSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SlangSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SourceCodeNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SourceCodeNode",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SourceCodeNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SourceCodeNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "StringResolver",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "StringTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "StringTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "StructTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "StructTypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SurfaceNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "SurfaceNodeMdl",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "Syntax",
+      "method": "registerTypeSyntax",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Syntax",
+      "method": "getTypeSyntax",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Syntax",
+      "method": "getTypeName",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Syntax",
+      "method": "getOutputTypeName",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Syntax",
+      "method": "getTypeAlias",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Syntax",
+      "method": "getTypeDefinition",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Syntax",
+      "method": "getDefaultValue",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Syntax",
+      "method": "getValue",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Syntax",
+      "method": "getArrayTypeSuffix",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Syntax",
+      "method": "getArrayVariableSuffix",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Syntax",
+      "method": "getVariableName",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "Syntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "TreeIterator",
+      "method": "operator==",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "TreeIterator",
+      "method": "operator!=",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "TreeIterator",
+      "method": "operator*",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "TreeIterator",
+      "method": "operator++",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "TreeIterator",
+      "method": "getElement",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "TreeIterator",
+      "method": "getElementDepth",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "TreeIterator",
+      "method": "setPruneSubtree",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "TreeIterator",
+      "method": "getPruneSubtree",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "TreeIterator",
+      "method": "begin",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "TreeIterator",
+      "method": "end",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "TreeIterator",
+      "method": "operator=",
+      "reason": "operator-based iterator; traversal returns collections instead"
+    },
+    {
+      "class": "TypeDesc",
+      "method": "TypeDesc (ctor)",
+      "reason": "parameter 'name': unknown type 'std::string_view'"
+    },
+    {
+      "class": "TypeDesc",
+      "method": "getStructMembers",
+      "reason": "return: vector element: unknown type 'StructMemberDesc'"
+    },
+    {
+      "class": "TypeDesc",
+      "method": "operator==",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "TypeDesc",
+      "method": "operator!=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "TypeDesc",
+      "method": "operator<",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "TypeDesc",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "TypeDesc",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "TypeSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "TypeSystem",
+      "method": "registerType",
+      "reason": "parameter 'members': vector element: unknown type 'StructMemberDesc'"
+    },
+    {
+      "class": "TypeSystem",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "TypeSystem",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "UnitConverter",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "UnitSystem",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "UnitTransform",
+      "method": "operator==",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "UnitTransform",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "UnitTransform",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "Value",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "VariableBlock",
+      "method": "operator[]",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "VariableBlock",
+      "method": "operator[]",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "VariableBlock",
+      "method": "operator[]",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "VariableBlock",
+      "method": "operator[]",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "VariableBlock",
+      "method": "find",
+      "reason": "duplicate C# signature (const or arity-variant overload)"
+    },
+    {
+      "class": "VariableBlock",
+      "method": "find",
+      "reason": "parameter 'predicate': callback (std::function)"
+    },
+    {
+      "class": "VariableBlock",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "VariableBlock",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "Vector2",
+      "method": "cross",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "Vector3",
+      "method": "cross",
+      "reason": "value type mapped to a C# struct (managed math)"
+    },
+    {
+      "class": "VkResourceBindingContext",
+      "method": "emitStructuredResourceBindings",
+      "reason": "base 4-param signature is hidden by the 5-param override"
+    },
+    {
+      "class": "VkResourceBindingContext",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "VkResourceBindingContext",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "VkShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "VkShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "VkSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "VkSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "WgslResourceBindingContext",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "WgslResourceBindingContext",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "WgslResourceBindingContext",
+      "method": "emitStructuredResourceBindings (inherited)",
+      "reason": "base 4-param signature is hidden by the 5-param override"
+    },
+    {
+      "class": "WgslShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "WgslShaderGenerator",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "WgslSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "WgslSyntax",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "XmlReadOptions",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "XmlWriteOptions",
+      "method": "operator=",
+      "reason": "operator; not surfaced as a C# method"
+    },
+    {
+      "class": "MxCore",
+      "method": "getNullEdge",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "MxCore",
+      "method": "getNullTreeIterator",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "MxCore",
+      "method": "getNullGraphIterator",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "MxCore",
+      "method": "getNullInheritanceIterator",
+      "reason": "return: native iterator type"
+    },
+    {
+      "class": "MxCore",
+      "method": "setData",
+      "reason": "parameter '_data': unknown type 'const T& value)\n    {'"
+    },
+    {
+      "class": "MxCore",
+      "method": "createFromString",
+      "reason": "return: unknown type 'static ValuePtr'"
+    },
+    {
+      "class": "MxCore",
+      "method": "getTypeString",
+      "reason": "template function (Types.h); the typed-Value facade (MxValue) covers typed creation"
+    },
+    {
+      "class": "MxCore",
+      "method": "toValueString",
+      "reason": "parameter 'data': unknown type 'const T&'"
+    },
+    {
+      "class": "MxCore",
+      "method": "fromValueString",
+      "reason": "return: unknown type 'T'"
+    },
+    {
+      "class": "MxFormat",
+      "method": "readFromXmlStream",
+      "reason": "parameter 'stream': stream type"
+    },
+    {
+      "class": "MxFormat",
+      "method": "writeToXmlStream",
+      "reason": "parameter 'stream': stream type"
+    }
+  ]
+}

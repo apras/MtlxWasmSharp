@@ -1,0 +1,15 @@
+boolean	true
+integer	42
+float	0.35
+string	hello
+color3	0.2, 0.5, 0.9
+color4	0.1, 0.2, 0.3, 0.4
+vector2	1.5, -2.25
+vector3	1, 2, 3
+vector4	1, 2, 3, 4
+matrix33	1, 0, 0, 0, 1, 0, 0, 0, 1
+matrix44	1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 5, 6, 7, 1
+floatarray	1, 2.5, 3.25
+integerarray	1, -2, 3
+booleanarray	true, false
+stringarray	a, b c

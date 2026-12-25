@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<materialx version="1.39">
+  <standard_surface name="mat_surface" type="surfaceshader">
+    <input name="base" type="float" value="1" />
+    <input name="base_color" type="color3" nodename="mat_surface_tex" />
+    <input name="specular_roughness" type="float" value="0.35" />
+  </standard_surface>
+  <surfacematerial name="mat" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="mat_surface" />
+  </surfacematerial>
+  <image name="mat_surface_tex" type="color3">
+    <input name="file" type="filename" value="checker.png" />
+  </image>
+</materialx>

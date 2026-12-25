@@ -1,0 +1,18 @@
+# Separate checkouts / build trees / installs (not part of this repo)
+src-mtlx/
+build-mtlx/
+build-full/
+install-mtlx/
+install-full/
+# Python oracle virtualenv
+oracle/venv/
+# Built Wasm modules (build products; distributed separately)
+out/
+out-full/
+# Logs and editor backups
+logs/
+*.bak-*
+*.bak
+# .NET build artifacts
+**/bin/
+**/obj/
