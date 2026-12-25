@@ -1,0 +1,342 @@
+# Release workflow for MtlxWasmSharp.
+#
+# One-action releases: pushing a version tag (vX.Y.Z) builds both
+# WASM modules from source at that tag (pinned Emscripten + the
+# pinned MaterialX tag), runs the full local gate (./run-tests.sh:
+# Python-wheel oracle, spike regression, the 26-check generated-API
+# suite, auto-discovery scenarios), compresses the full module with
+# brotli (quality 11), composes the release notes from
+# .github/release-notes-template.md, and creates the GitHub Release
+# with the assets attached (mtlx.wasm.br, mtlx.wasm.sha256, and the
+# NuGet package).
+#
+# Manual runs (workflow_dispatch) take a version tag and default to
+# dry_run = true: everything above runs, but instead of creating a
+# Release the assets and the composed notes are uploaded as a
+# workflow artifact for inspection. A real Release is created only
+# by a tag push, or by a manual run with dry_run = false.
+#
+# A dry run may set the optional ref input (e.g. main) to build a
+# newer tree than the tag: without it, a dry run against an old tag
+# checks out that tag's build scripts, so pipeline fixes landed on
+# main after the tag are never exercised. The ref override is
+# refused when dry_run is false, so a real Release always builds
+# exactly the tagged tree. (With ref set, the tag itself does not
+# need to exist yet -- that is how the flow is proven before the
+# first release.)
+#
+# If a Release for the tag already exists, the create step fails
+# loudly; this workflow never overwrites a published Release.
+#
+# The same run also packs the NuGet package (scripts/pack-nuget.sh)
+# and attaches the .nupkg to the Release (or to the dry-run
+# artifact). On a real Release it then pushes the package to
+# nuget.org, but only when the NUGET_API_KEY secret is set; without
+# the secret the push step logs a skip and succeeds.
+#
+# The build steps mirror .github/workflows/ci.yml (setup-emsdk,
+# same MaterialX install-prefix cache key). See docs/RELEASING.md
+# for the flow and the manual fallback.
+name: Release
+
+"on":
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version tag to release (e.g. v0.1.0)"
+        required: true
+        type: string
+      dry_run:
+        description: "Dry run: build + verify + package, upload artifacts, create no Release"
+        required: false
+        type: boolean
+        default: true
+      ref:
+        description: "Dry run only: ref to build instead of the tag (e.g. main, to exercise pipeline fixes landed after the tag)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  EMSDK_VERSION: "7.0.5"
+  MATERIALX_VERSION: "v1.39.5"
+
+jobs:
+  release:
+    name: Build module and publish Release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    steps:
+      - name: Resolve release parameters
+        id: params
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHECKOUT_REF=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+            DRY_RUN="${{ inputs.dry_run }}"
+            CHECKOUT_REF="${{ inputs.ref }}"
+          else
+            TAG="${{ github.ref_name }}"
+            DRY_RUN="false"
+          fi
+          if ! printf '%s' "$TAG" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "error: tag '$TAG' is not a version tag (expected vX.Y.Z)" >&2
+            exit 1
+          fi
+          if [ -n "$CHECKOUT_REF" ] && [ "$DRY_RUN" != "true" ]; then
+            echo "error: ref override is dry-run only; a real Release builds the tagged tree" >&2
+            exit 1
+          fi
+          if [ -z "$CHECKOUT_REF" ]; then
+            CHECKOUT_REF="$TAG"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+          echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
+          echo "checkout_ref=$CHECKOUT_REF" >> "$GITHUB_OUTPUT"
+          echo "Releasing $TAG (dry_run=$DRY_RUN, checkout_ref=$CHECKOUT_REF)"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.params.outputs.checkout_ref }}
+
+      # The tag must agree with the library version in the csproj;
+      # a mismatch means the version stamps were not updated before
+      # tagging (see docs/RELEASING.md, "Version stamp set").
+      - name: Check tag against library version
+        shell: bash
+        run: |
+          set -euo pipefail
+          LIB_VER="$(grep -oP '<Version>\K[^<]+' src/MtlxWasmSharp/MtlxWasmSharp.csproj | head -1)"
+          if [ "$LIB_VER" != "${{ steps.params.outputs.version }}" ]; then
+            echo "error: tag ${{ steps.params.outputs.tag }} but csproj <Version> is $LIB_VER" >&2
+            exit 1
+          fi
+          echo "Library version $LIB_VER matches the tag."
+
+      - name: Set up Emscripten
+        uses: emscripten-core/setup-emsdk@v14
+        with:
+          version: ${{ env.EMSDK_VERSION }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python brotli
+        shell: bash
+        run: pip install brotli
+
+      - name: Fetch MaterialX ${{ env.MATERIALX_VERSION }}
+        shell: bash
+        run: >-
+          git clone --depth 1 --branch ${{ env.MATERIALX_VERSION }}
+          https://github.com/AcademySoftwareFoundation/MaterialX.git src-mtlx
+
+      # Same cache key as ci.yml (without its manual bust_cache
+      # suffix): an exact match reuses the CI-built MaterialX
+      # install prefixes; any input change misses on purpose.
+      - name: Cache MaterialX install prefixes
+        uses: actions/cache@v4
+        with:
+          path: |
+            install-mtlx
+            install-full
+          key: >-
+            materialx-${{ env.MATERIALX_VERSION }}-emsdk-${{ env.EMSDK_VERSION }}-${{
+            hashFiles('build.sh', 'build-backends.sh', 'build-full.sh') }}
+
+      - name: Build spike module (out/mtlx.wasm)
+        shell: bash
+        run: |
+          set -o pipefail
+          bash build.sh 2>&1 | tee build-spike.log
+
+      - name: Build full module (out-full/mtlx.wasm)
+        shell: bash
+        run: |
+          set -o pipefail
+          bash build-full.sh 2>&1 | tee build-full.log
+
+      - name: Surface build logs on failure
+        if: failure()
+        shell: bash
+        run: |
+          for f in build-spike.log build-full.log; do
+            [ -f "$f" ] || continue
+            tail -n 40 "$f" | sed "s/%/%25/g" | cut -c1-230 | \
+              while IFS= read -r line; do printf "::error::%s\n" "$line"; done
+          done
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Create oracle environment (official wheel)
+        shell: bash
+        run: |
+          python3 -m venv oracle/venv
+          oracle/venv/bin/pip install "MaterialX==1.39.5"
+
+      # The full local gate: oracle comparison, spike regression,
+      # the 26-check API suite, and the discovery scenarios. All
+      # must PASS before anything is packaged.
+      - name: Run full test gate (run-tests.sh)
+        shell: bash
+        run: |
+          set -o pipefail
+          bash run-tests.sh 2>&1 | tee run-tests.log
+
+      - name: Surface test log on failure
+        if: failure()
+        shell: bash
+        run: |
+          [ -f run-tests.log ] || exit 0
+          grep -E "\[FAIL\]|error|Error" run-tests.log | head -n 8 | \
+            sed "s/%/%25/g" | cut -c1-230 | \
+            while IFS= read -r line; do printf "::error::%s\n" "$line"; done
+          tail -n 10 run-tests.log | sed "s/%/%25/g" | cut -c1-230 | \
+            while IFS= read -r line; do printf "::error::%s\n" "$line"; done
+
+      # The .sha256 asset is regenerated here in the committed
+      # format ("<hash>  <basename>").
+      - name: Package release assets
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          python3 - <<'EOF'
+          import brotli
+          data = open("out-full/mtlx.wasm", "rb").read()
+          open("dist/mtlx.wasm.br", "wb").write(brotli.compress(data, quality=11))
+          EOF
+          (cd out-full && sha256sum mtlx.wasm) > dist/mtlx.wasm.sha256
+          ls -l dist
+          {
+            echo "module_size=$(stat -c %s out-full/mtlx.wasm)"
+            echo "module_br_size=$(stat -c %s dist/mtlx.wasm.br)"
+            echo "module_sha256=$(cut -d' ' -f1 dist/mtlx.wasm.sha256)"
+          } >> "$GITHUB_OUTPUT"
+
+      # Pack the NuGet package from the module built above.
+      # pack-nuget.sh compresses out-full/mtlx.wasm to .wasm.br
+      # (brotli q11) and writes its .sha256 before packing; the
+      # csproj guard refuses to pack if either is missing.
+      - name: Pack NuGet package
+        shell: bash
+        run: |
+          set -o pipefail
+          bash scripts/pack-nuget.sh dist/nuget 2>&1 | tee pack-nuget.log
+          ls -l dist/nuget
+
+      - name: Compose release notes
+        shell: bash
+        env:
+          NOTES_VERSION: ${{ steps.params.outputs.version }}
+          NOTES_TAG: ${{ steps.params.outputs.tag }}
+          NOTES_MATERIALX_VERSION: ${{ env.MATERIALX_VERSION }}
+          NOTES_EMSCRIPTEN_VERSION: ${{ env.EMSDK_VERSION }}
+          NOTES_MODULE_SIZE: ${{ steps.package.outputs.module_size }}
+          NOTES_MODULE_BR_SIZE: ${{ steps.package.outputs.module_br_size }}
+          NOTES_MODULE_SHA256: ${{ steps.package.outputs.module_sha256 }}
+          NOTES_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python3 - <<'EOF'
+          import os, re
+          core = "src/MtlxWasmSharp/MtlxWasmSharp.csproj"
+          text = open(core).read()
+          wasmtime = re.search(
+              r'PackageReference Include="Wasmtime" Version="([^"]+)"', text).group(1)
+          tfm = re.search(r"<TargetFramework>([^<]+)</TargetFramework>", text).group(1)
+          dotnet = tfm.removeprefix("net")
+          def grouped(n):
+              return f"{int(n):,}"
+          values = {
+              "VERSION": os.environ["NOTES_VERSION"],
+              "TAG": os.environ["NOTES_TAG"],
+              "MATERIALX_VERSION": os.environ["NOTES_MATERIALX_VERSION"].removeprefix("v"),
+              "WASMTIME_VERSION": wasmtime,
+              "EMSCRIPTEN_VERSION": os.environ["NOTES_EMSCRIPTEN_VERSION"],
+              "DOTNET_VERSION": dotnet,
+              "MODULE_SIZE": grouped(os.environ["NOTES_MODULE_SIZE"]),
+              "MODULE_BR_SIZE": grouped(os.environ["NOTES_MODULE_BR_SIZE"]),
+              "MODULE_SHA256": os.environ["NOTES_MODULE_SHA256"],
+              "RUN_URL": os.environ["NOTES_RUN_URL"],
+          }
+          notes = open(".github/release-notes-template.md").read()
+          for key, value in values.items():
+              notes = notes.replace("{{" + key + "}}", value)
+          leftover = re.findall(r"{{[A-Z_]+}}", notes)
+          if leftover:
+              raise SystemExit(f"unfilled placeholders in release notes: {leftover}")
+          open("release-notes.md", "w").write(notes)
+          print(notes)
+          EOF
+
+      - name: Upload dry-run artifacts
+        if: steps.params.outputs.dry_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-dry-run-${{ steps.params.outputs.tag }}
+          path: |
+            dist/mtlx.wasm.br
+            dist/mtlx.wasm.sha256
+            dist/nuget/*.nupkg
+            release-notes.md
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Create GitHub Release
+        if: steps.params.outputs.dry_run != 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.params.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "error: a Release for $TAG already exists; refusing to overwrite it." >&2
+            echo "Delete the existing Release manually if re-releasing is intended." >&2
+            exit 1
+          fi
+          gh release create "$TAG" \
+            --title "MtlxWasmSharp ${{ steps.params.outputs.version }}" \
+            --notes-file release-notes.md \
+            dist/mtlx.wasm.br \
+            dist/mtlx.wasm.sha256 \
+            dist/nuget/MtlxWasmSharp.${{ steps.params.outputs.version }}.nupkg
+
+      # Push to nuget.org only on a real Release and only when the
+      # NUGET_API_KEY secret exists; a missing secret is a clean
+      # skip (exit 0), never a failed release.
+      - name: Push NuGet packages to nuget.org (skipped without NUGET_API_KEY)
+        if: steps.params.outputs.dry_run != 'true'
+        shell: bash
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NUGET_API_KEY:-}" ]; then
+            echo "NUGET_API_KEY secret is not set; skipping the nuget.org push."
+            echo "The .nupkg file is attached to the GitHub Release instead."
+            exit 0
+          fi
+          dotnet nuget push "dist/nuget/*.nupkg" \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
