@@ -8,11 +8,15 @@ cd "$(dirname "$0")"
 export DOTNET_ROOT="$HOME/.dotnet"
 export MX_INSTALL_DIR="${MX_INSTALL_DIR:-install-mtlx}"
 export MX_COMPONENTS="${MX_COMPONENTS:-MaterialXCore,MaterialXFormat,MaterialXGenShader,MaterialXGenGlsl}"
+# The ClangSharp extractor is shared with the UsdWasmSharp project and
+# is not part of this repo; point these at a local build of it.
+: "${USD_EXTRACTOR_DLL:?set USD_EXTRACTOR_DLL to the UsdExtractor.dll path}"
+: "${MX_CLANG_RESOURCE_DIR:?set MX_CLANG_RESOURCE_DIR to the clang resource dir}"
 python3 generator/prepare_inventory.py
-"$HOME/.dotnet/dotnet" ~/usd-wasm-fullapi/extractor/bin/Release/net10.0/linux-x64/UsdExtractor.dll \
+"$HOME/.dotnet/dotnet" "$USD_EXTRACTOR_DLL" \
   --umbrella generated/umbrella.h --targets generated/targets.txt \
   --out generated/model.json \
-  --resource-dir ~/usd-materialx-imaging-measure/tools/extractor/clang-resource/usr/lib/llvm-21/lib/clang/21 \
+  --resource-dir "$MX_CLANG_RESOURCE_DIR" \
   -- -x c++ -std=c++17 \
      -I"$PWD/$MX_INSTALL_DIR/include" \
      -I/usr/include/c++/15 -I/usr/include/x86_64-linux-gnu/c++/15 \

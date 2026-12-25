@@ -303,6 +303,10 @@ def build_classes(model, target_files):
     by_name = {}
     for _usr, rec in model["records"].items():
         f = rec["file"]
+        if not os.path.isabs(f):
+            # model.json records header paths relative to the repo root
+            # (machine-independent); absolutize against this checkout.
+            f = os.path.join(ROOT, f)
         if "/include/MaterialX" not in f:
             continue  # e.g. the std::exception record
         name = rec["name"]

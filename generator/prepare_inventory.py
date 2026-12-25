@@ -23,9 +23,12 @@ for comp in COMPONENTS:
             for m in pat.finditer(text):
                 targets.setdefault(m.group(1), path)
 os.makedirs(os.path.join(ROOT, "generated"), exist_ok=True)
-with open(os.path.join(ROOT, "generated", "umbrella.h"), "w") as f:
+GEN_DIR = os.path.join(ROOT, "generated")
+with open(os.path.join(GEN_DIR, "umbrella.h"), "w") as f:
     for h in sorted(headers):
-        f.write(f'#include "{h}"\n')
+        # Record paths relative to generated/ so the umbrella header
+        # carries no machine-specific absolute paths.
+        f.write(f'#include "{os.path.relpath(h, GEN_DIR)}"\n')
 with open(os.path.join(ROOT, "generated", "targets.txt"), "w") as f:
     for name in sorted(targets):
         f.write(name + "\n")
