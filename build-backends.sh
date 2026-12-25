@@ -4,8 +4,10 @@
 # install-full. The spike's build-mtlx / install-mtlx stay untouched.
 set -euo pipefail
 cd "$(dirname "$0")"
+# A local checkout carries emsdk at ~/emsdk; CI provisions emcc on
+# PATH instead (setup-emsdk), in which case there is nothing to source.
 # shellcheck disable=SC1091
-source ~/emsdk/emsdk_env.sh >/dev/null
+if [ -f ~/emsdk/emsdk_env.sh ]; then source ~/emsdk/emsdk_env.sh >/dev/null; fi
 emcc --version | head -1
 if [ ! -f install-full/lib/libMaterialXGenSlang.a ]; then
   echo "=== configuring MaterialX (all Gen backends) ==="
