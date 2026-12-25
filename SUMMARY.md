@@ -1,12 +1,12 @@
-# MaterialXWasmSharp — generator-driven full typed C# API (private spike)
+# MtlxWasmSharp — generator-driven full typed C# API (private spike)
 
 Status: **complete**. The hand-written 9-function spike grew into a
 generator-driven typed C# API over the whole public MaterialX 1.39.5
 surface (Core / Format / GenShader / GenGlsl / GenOsl / GenMdl /
 GenMsl / GenSlang), hosted from C# via Wasmtime, with the generated
 shaders **byte-identical to the official Python wheel for all eight
-shader backends**. Private trial only — nothing published, no repo,
-no pushes.
+shader backends**. Renamed to MtlxWasmSharp on 2026-12-25 and kept in a local git
+repo; GitHub publication is in preparation.
 
 ## Results at a glance
 
@@ -37,7 +37,7 @@ Same shape as UsdWasmSharp, reused wherever it fits:
   storage-root kind tag, tagged-wire arguments, pending-buffer
   results, C++ exceptions caught per export and surfaced as
   `MxException`, genuine WASM traps as `MxTrapException`.
-- **Runtime** (`src/MaterialXWasmSharp/`): `MxRuntime.cs` (Wasmtime
+- **Runtime** (`src/MtlxWasmSharp/`): `MxRuntime.cs` (Wasmtime
   hosting, gate lock, wire reader/writer), `MxTypes.cs` (value
   structs + typed-Value facade), generated `Generated.cs`.
   `native/mx_common.h` / `native/mx_runtime.cpp` hold the shared
@@ -163,7 +163,7 @@ generator/          prepare_inventory.py, gen_mxapi.py
 generated/          model.json, shim_generated.cpp, Generated.cs,
                     coverage.json, exports.txt
 native/             mx_shim.cpp (spike), mx_common.h, mx_runtime.cpp
-src/MaterialXWasmSharp/   MxRuntime.cs, MxTypes.cs, Generated.cs
+src/MtlxWasmSharp/   MxRuntime.cs, MxTypes.cs, Generated.cs
 tests/              MxFullApiTests (26 checks vs the Python oracle)
 oracle/             oracle.py (spike), oracle_full.py (this work)
 run-tests.sh        oracle -> build -> spike regression x2 -> suite
