@@ -18,4 +18,4 @@ python3 generator/prepare_inventory.py
      -I/usr/include/c++/15 -I/usr/include/x86_64-linux-gnu/c++/15 \
      -I/usr/include/x86_64-linux-gnu
 python3 generator/gen_mxapi.py
-cp generated/Generated.cs src/MaterialXWasmSharp/Generated.cs
+cp generated/Generated.cs src/MtlxWasmSharp/Generated.cs

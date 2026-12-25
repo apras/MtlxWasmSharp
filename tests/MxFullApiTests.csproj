@@ -7,6 +7,6 @@
     <AssemblyName>MxFullApiTests</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../src/MaterialXWasmSharp/MaterialXWasmSharp.csproj" />
+    <ProjectReference Include="../src/MtlxWasmSharp/MtlxWasmSharp.csproj" />
   </ItemGroup>
 </Project>

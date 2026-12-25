@@ -6,7 +6,7 @@
 using System.Text;
 using Wasmtime;
 
-namespace MaterialXWasmSharp;
+namespace MtlxWasmSharp;
 
 /// <summary>A C++ exception from inside the module, translated at the
 /// ABI boundary (the shim catches std::exception per export).</summary>

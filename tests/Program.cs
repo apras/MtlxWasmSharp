@@ -1,8 +1,8 @@
-// MxFullApiTests: exercise the generated MaterialXWasmSharp API and
+// MxFullApiTests: exercise the generated MtlxWasmSharp API and
 // compare against the official Python wheel's output (oracle_full.py)
 // - the reference (正解).
 // Usage: MxFullApiTests <mtlx.wasm> <oracleDir>
-using MaterialXWasmSharp;
+using MtlxWasmSharp;
 
 string wasmPath = args[0];
 string oracleDir = args[1];

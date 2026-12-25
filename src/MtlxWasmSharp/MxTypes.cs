@@ -15,7 +15,7 @@
 // strings, and typed reads parse the canonical value string).
 using System.Globalization;
 
-namespace MaterialXWasmSharp;
+namespace MtlxWasmSharp;
 
 internal static class MxNumFormat
 {
