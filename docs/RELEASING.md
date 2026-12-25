@@ -56,6 +56,13 @@ Releases are automated by `.github/workflows/release.yml`.
 Publishing is one action: **push a version tag**. The workflow
 then does the rest — no manual asset upload, no pasted notes.
 
+One-time setup for the nuget.org push (Trusted Publishing):
+on nuget.org, confirm the account and register a Trusted
+Publisher policy for owner `apras`, repository
+`MtlxWasmSharp`, workflow file `release.yml`. Without it, the
+workflow's NuGet login step fails on a real release (the
+GitHub Release itself is created before that step).
+
 Before tagging:
 
 1. Land every change for the release on `main`, with the full
@@ -101,10 +108,13 @@ The workflow checks out the tag and:
    using the workflow's built-in `GITHUB_TOKEN`
    (`contents: write`). If a Release for the tag already exists,
    the workflow fails instead of overwriting it.
-8. Pushes the NuGet package to nuget.org — **only when the
-   `NUGET_API_KEY` secret is set**; without it the step logs a
-   skip and succeeds, and the `.nupkg` is still attached to the
-   Release.
+8. Pushes the NuGet package to nuget.org via **Trusted
+   Publishing** (OIDC): `NuGet/login` exchanges the job's
+   id-token for a short-lived API key (for the nuget.org
+   account `apras`), so no long-lived key is stored anywhere.
+   This needs a Trusted Publisher policy on nuget.org for this
+   repository and workflow file, registered beforehand (see
+   the one-time setup note at the top of this section).
 
 Notes on the automated flow:
 
