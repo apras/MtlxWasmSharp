@@ -379,6 +379,13 @@ public static class MxTyped
 public static class Mx
 {
     public static void Initialize(string wasmPath) => MxRuntime.Load(wasmPath);
+
+    /// <summary>Initialize with the module found by auto-discovery
+    /// (see <see cref="MxRuntime.Load()"/>): the
+    /// MTLX_WASM_SHARP_WASM_PATH environment variable, the application
+    /// directory, the per-user module directory, or a parent
+    /// directory's out-full/ (a repo clone).</summary>
+    public static void Initialize() => MxRuntime.Load();
     public static string Version => MxCore.GetVersionString();
     public static Document CreateDocument()
     {

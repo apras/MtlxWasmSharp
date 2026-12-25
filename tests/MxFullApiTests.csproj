@@ -9,4 +9,9 @@
   <ItemGroup>
     <ProjectReference Include="../src/MtlxWasmSharp/MtlxWasmSharp.csproj" />
   </ItemGroup>
+  <!-- This project sits at the tests/ root, so its default glob
+       would also pick up the subprojects' sources. -->
+  <ItemGroup>
+    <Compile Remove="MxDiscoveryTests/**/*.cs" />
+  </ItemGroup>
 </Project>

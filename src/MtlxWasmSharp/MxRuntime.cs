@@ -3,6 +3,9 @@
 // conventions: a single gate lock, tagged-wire calls to generated
 // exports, pending-buffer results, C++ exceptions surfaced as
 // MxException and genuine WASM traps as MxTrapException.
+using System.IO.Compression;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
 using Wasmtime;
 
@@ -208,11 +211,232 @@ public static class MxRuntime
 
     public static bool IsLoaded => _instance != null;
 
+    /// <summary>Environment variable that pins the module path for
+    /// <see cref="Load()"/> auto-discovery (the same convention as
+    /// UsdWasmSharp's USD_WASM_SHARP_WASM_PATH).</summary>
+    public const string WasmPathEnvironmentVariable = "MTLX_WASM_SHARP_WASM_PATH";
+
+    private static readonly string[] ModuleFileNames = { "mtlx.wasm" };
+
+    /// <summary>The module file actually loaded (after discovery and
+    /// any brotli materialization); null before Load.</summary>
+    public static string? ResolvedModulePath { get; private set; }
+
+    /// <summary>Per-user directory for the module and its brotli
+    /// cache: %LOCALAPPDATA%\MtlxWasmSharp on Windows,
+    /// ~/.local/share/MtlxWasmSharp on Linux (via
+    /// SpecialFolder.LocalApplicationData). May be empty when the OS
+    /// reports no per-user data directory.</summary>
+    public static string UserModuleDirectory
+    {
+        get
+        {
+            string root = Environment.GetFolderPath(
+                Environment.SpecialFolder.LocalApplicationData);
+            if (string.IsNullOrEmpty(root))
+            {
+                // GetFolderPath returns "" on Unix when the XDG
+                // directory does not exist yet (fresh account), but
+                // the brotli cache has to work there too -- compute
+                // the same location from the environment instead.
+                if (OperatingSystem.IsWindows())
+                {
+                    root = Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? "";
+                }
+                else if (OperatingSystem.IsMacOS())
+                {
+                    string home = Environment.GetEnvironmentVariable("HOME") ?? "";
+                    root = home.Length == 0 ? ""
+                        : Path.Combine(home, "Library", "Application Support");
+                }
+                else
+                {
+                    string xdg = Environment.GetEnvironmentVariable("XDG_DATA_HOME") ?? "";
+                    if (xdg.Length > 0 && Path.IsPathFullyQualified(xdg))
+                    {
+                        root = xdg;
+                    }
+                    else
+                    {
+                        string home = Environment.GetEnvironmentVariable("HOME") ?? "";
+                        root = home.Length == 0 ? ""
+                            : Path.Combine(home, ".local", "share");
+                    }
+                }
+            }
+            return string.IsNullOrEmpty(root)
+                ? "" : Path.Combine(root, "MtlxWasmSharp");
+        }
+    }
+
+    /// <summary>Load the module found by auto-discovery: the
+    /// MTLX_WASM_SHARP_WASM_PATH environment variable when set, else
+    /// a search of the application base directory, the per-user
+    /// module directory, the current directory, and their parents.
+    /// Each directory is probed for mtlx.wasm and mtlx.wasm.br; the
+    /// brotli form is decompressed into the per-user cache and
+    /// verified against a sibling mtlx.wasm.sha256 when present.</summary>
+    public static void Load()
+    {
+        lock (Gate)
+        {
+            if (_instance != null) return;
+            Load(ResolveModulePath());
+        }
+    }
+
+    private static string ResolveModulePath()
+    {
+        string? env = Environment.GetEnvironmentVariable(WasmPathEnvironmentVariable);
+        if (!string.IsNullOrEmpty(env))
+        {
+            string p = Path.GetFullPath(env);
+            if (File.Exists(p)) return p;
+            throw new FileNotFoundException(
+                $"{WasmPathEnvironmentVariable} is set but the file does " +
+                $"not exist: {p} (unset it to use auto-discovery)", p);
+        }
+
+        var searched = new List<string>();
+        var seenDirs = new HashSet<string>(StringComparer.Ordinal);
+        string? assemblyDir = Path.GetDirectoryName(typeof(MxRuntime).Assembly.Location);
+        string baseDir = AppContext.BaseDirectory;
+        string currentDir = Environment.CurrentDirectory;
+
+        // Phase 1: application base / assembly directory, then the
+        // per-user module directory (scripts/fetch-module.sh can
+        // install there via OUT).
+        foreach (string? dir in new[] { baseDir, assemblyDir, UserModuleDirectory })
+            if (ProbeDirectory(dir, searched, seenDirs) is { } hit1) return hit1;
+        // Phase 2: current directory.
+        if (ProbeDirectory(currentDir, searched, seenDirs) is { } hit2) return hit2;
+        // Phase 3: upward from base, current, and the per-user dir
+        // (this finds out-full/mtlx.wasm anywhere inside a clone).
+        foreach (string start in new[] { baseDir, currentDir, UserModuleDirectory })
+        {
+            if (string.IsNullOrEmpty(start)) continue;
+            var dir = new DirectoryInfo(Path.GetFullPath(start)).Parent;
+            for (int depth = 0; dir != null && depth < 8; depth++, dir = dir.Parent)
+                if (ProbeDirectory(dir.FullName, searched, seenDirs) is { } hit3)
+                    return hit3;
+        }
+
+        throw new FileNotFoundException(
+            "Could not find the MtlxWasmSharp WASM module " +
+            $"(mtlx.wasm). Searched:\n  " +
+            string.Join("\n  ", searched) +
+            $"\nSet {WasmPathEnvironmentVariable} to the module path, or place " +
+            "the module next to the application (or under runtimes/any/native), " +
+            "or fetch it with scripts/fetch-module.sh.");
+    }
+
+    /// <summary>Probe one directory and its runtimes/*/native and
+    /// out-full subdirectories; records every candidate file path in
+    /// <paramref name="searched"/> for the error message.</summary>
+    private static string? ProbeDirectory(string? dir, List<string> searched,
+                                          HashSet<string> seenDirs)
+    {
+        if (string.IsNullOrEmpty(dir)) return null;
+        string rid = RuntimeInformation.RuntimeIdentifier;
+        foreach (string sub in new[]
+                 { "", "runtimes/any/native", $"runtimes/{rid}/native", "out-full" })
+        {
+            // Trim trailing separators (AppContext.BaseDirectory has
+            // one) so the same directory dedupes in seenDirs.
+            string candidateDir = Path.TrimEndingDirectorySeparator(
+                Path.GetFullPath(sub.Length == 0 ? dir : Path.Combine(dir, sub)));
+            if (!seenDirs.Add(candidateDir)) continue;
+            foreach (string name in ModuleFileNames)
+            {
+                string candidate = Path.Combine(candidateDir, name);
+                searched.Add(candidate);
+                if (File.Exists(candidate)) return candidate;
+            }
+            // Brotli-compressed form, as shipped in the NuGet package
+            // and the GitHub Release assets: decompressed on demand by
+            // MaterializeBrotliModule. Raw files win when both exist.
+            foreach (string name in ModuleFileNames)
+            {
+                string candidate = Path.Combine(candidateDir, name + ".br");
+                searched.Add(candidate);
+                if (File.Exists(candidate)) return candidate;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>Return a loadable .wasm path for a resolved module
+    /// path. A raw .wasm is returned unchanged. A brotli-compressed
+    /// module (path ending in .wasm.br, the form bundled in the
+    /// NuGet package) is decompressed once into the per-user cache
+    /// directory, keyed by the compressed file's SHA-256. When a
+    /// sibling .wasm.sha256 file sits next to the .br (the package
+    /// layout), the decompressed bytes are verified against it and a
+    /// mismatch is an error, never a silent load.</summary>
+    private static string MaterializeBrotliModule(string resolvedPath)
+    {
+        if (!resolvedPath.EndsWith(".br", StringComparison.OrdinalIgnoreCase))
+            return resolvedPath;
+
+        string brHash;
+        using (var fs = File.OpenRead(resolvedPath))
+            brHash = Convert.ToHexString(SHA256.HashData(fs)).ToLowerInvariant();
+        string userDir = UserModuleDirectory;
+        if (string.IsNullOrEmpty(userDir))
+            throw new MxException(
+                "cannot determine the per-user directory for the brotli module cache");
+        string dir = Path.Combine(userDir, "brotli-modules");
+        Directory.CreateDirectory(dir);
+        string moduleName = Path.GetFileNameWithoutExtension(resolvedPath);
+        string outPath = Path.Combine(dir, $"{moduleName}-{brHash[..32]}.wasm");
+
+        // Optional integrity record shipped next to the .br:
+        // "<sha256>  <basename>" for the decompressed module.
+        string? expectedHash = null;
+        string shaPath = resolvedPath[..^3] + ".sha256";
+        if (File.Exists(shaPath))
+            expectedHash = File.ReadAllText(shaPath)
+                .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
+                .FirstOrDefault()?.ToLowerInvariant();
+
+        if (File.Exists(outPath) && expectedHash != null &&
+            HashFile(outPath) != expectedHash)
+            File.Delete(outPath); // stale/corrupt cache entry: rebuild below
+        if (!File.Exists(outPath))
+        {
+            string tmpPath = outPath + $".tmp-{Environment.ProcessId}";
+            using (var input = File.OpenRead(resolvedPath))
+            using (var brotli = new BrotliStream(input, CompressionMode.Decompress))
+            using (var output = File.Create(tmpPath))
+                brotli.CopyTo(output);
+            if (expectedHash != null && HashFile(tmpPath) != expectedHash)
+            {
+                File.Delete(tmpPath);
+                throw new MxException(
+                    $"Brotli module {resolvedPath} decompressed but its SHA-256 " +
+                    $"does not match {shaPath}; the package or download is " +
+                    "corrupt. Reinstall the package or re-fetch the module.");
+            }
+            try { File.Move(tmpPath, outPath); }
+            catch (IOException) when (File.Exists(outPath))
+            { File.Delete(tmpPath); } // a concurrent Load won
+        }
+        return outPath;
+    }
+
+    private static string HashFile(string path)
+    {
+        using var fs = File.OpenRead(path);
+        return Convert.ToHexString(SHA256.HashData(fs)).ToLowerInvariant();
+    }
+
     public static void Load(string wasmPath)
     {
         lock (Gate)
         {
             if (_instance != null) return;
+            wasmPath = MaterializeBrotliModule(Path.GetFullPath(wasmPath));
+            ResolvedModulePath = wasmPath;
             _engine = new Engine();
             var module = Module.FromFile(_engine, wasmPath);
             var linker = new Linker(_engine);
