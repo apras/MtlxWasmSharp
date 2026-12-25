@@ -31,8 +31,11 @@
 # The same run also packs the NuGet package (scripts/pack-nuget.sh)
 # and attaches the .nupkg to the Release (or to the dry-run
 # artifact). On a real Release it then pushes the package to
-# nuget.org, but only when the NUGET_API_KEY secret is set; without
-# the secret the push step logs a skip and succeeds.
+# nuget.org via Trusted Publishing (OIDC): NuGet/login exchanges
+# the job's id-token for a short-lived API key, so no long-lived
+# key is stored anywhere. This requires a Trusted Publisher
+# policy on nuget.org for this repository and workflow file,
+# registered beforehand (see docs/RELEASING.md).
 #
 # The build steps mirror .github/workflows/ci.yml (setup-emsdk,
 # same MaterialX install-prefix cache key). See docs/RELEASING.md
@@ -77,6 +80,8 @@ jobs:
     timeout-minutes: 180
     permissions:
       contents: write
+      # OIDC token for NuGet Trusted Publishing (NuGet/login below).
+      id-token: write
     steps:
       - name: Resolve release parameters
         id: params
@@ -321,22 +326,26 @@ jobs:
             dist/mtlx.wasm.sha256 \
             dist/nuget/MtlxWasmSharp.${{ steps.params.outputs.version }}.nupkg
 
-      # Push to nuget.org only on a real Release and only when the
-      # NUGET_API_KEY secret exists; a missing secret is a clean
-      # skip (exit 0), never a failed release.
-      - name: Push NuGet packages to nuget.org (skipped without NUGET_API_KEY)
+      # Push to nuget.org only on a real Release, via Trusted
+      # Publishing: NuGet/login exchanges this job's OIDC token for
+      # a short-lived API key. Requires a Trusted Publisher policy
+      # on nuget.org for this repo + workflow, registered
+      # beforehand; without it the login step fails (the GitHub
+      # Release above is already created at that point).
+      - name: Log in to NuGet via Trusted Publishing
+        if: steps.params.outputs.dry_run != 'true'
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          # The maintainer's nuget.org profile name.
+          user: apras
+
+      - name: Push NuGet packages to nuget.org
         if: steps.params.outputs.dry_run != 'true'
         shell: bash
-        env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         run: |
           set -euo pipefail
-          if [ -z "${NUGET_API_KEY:-}" ]; then
-            echo "NUGET_API_KEY secret is not set; skipping the nuget.org push."
-            echo "The .nupkg file is attached to the GitHub Release instead."
-            exit 0
-          fi
           dotnet nuget push "dist/nuget/*.nupkg" \
-            --api-key "$NUGET_API_KEY" \
+            --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
