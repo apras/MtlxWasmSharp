@@ -38,12 +38,12 @@ has the full breakdown and the design notes.
 
 ## Quick start
 
-You need the prebuilt module (`mtlx.wasm`); see *Building* below.
+You need the module (`mtlx.wasm`); see *Installing* below.
 
 ```csharp
 using MtlxWasmSharp;
 
-Mx.Initialize("mtlx.wasm");
+Mx.Initialize();   // auto-discovery; or Mx.Initialize("path/to/mtlx.wasm")
 
 using var doc = MxCore.CreateDocument()!;
 var surface = doc.AddNode("standard_surface", "mat_surface", "surfaceshader")!;
@@ -57,6 +57,30 @@ var context = GenContext.New(gen)!;
 using var shader = gen.Generate("shader", material, ref context)!;
 string pixelShader = shader.GetSourceCode("pixel");
 ```
+
+## Installing
+
+From a clone of this repo, fetch the prebuilt module from a GitHub
+Release and verify it (the sha256 is checked against the `.sha256`
+asset published in the same Release):
+
+```sh
+bash scripts/fetch-module.sh v0.1.0   # Windows: ./scripts/fetch-module.ps1 v0.1.0
+```
+
+This installs `out-full/mtlx.wasm`. `Mx.Initialize()` finds the
+module automatically: in a clone's `out-full/`, next to your
+application, under `runtimes/any/native`, or in the per-user module
+directory (`~/.local/share/MtlxWasmSharp` on Linux,
+`%LOCALAPPDATA%\MtlxWasmSharp` on Windows); the
+`MTLX_WASM_SHARP_WASM_PATH` environment variable pins an explicit
+path. A brotli-compressed module (`mtlx.wasm.br`, the form shipped
+in the NuGet package) is decompressed into the per-user cache on
+first use and verified against its sibling `mtlx.wasm.sha256`.
+
+A NuGet package (`MtlxWasmSharp`, with the module bundled) is
+packed with every release; it will appear on nuget.org once the
+maintainer publishes it there.
 
 ## Building
 
@@ -93,7 +117,9 @@ ClangSharp extractor shared with the UsdWasmSharp project; set
   with managed math, not wrappers.
 - Classes held by value return snapshot copies from accessors, not
   live views: mutate the copy and pass it back (e.g. `SetOptions`).
-- No NuGet package or GitHub Release yet; build from source.
+- No GitHub Release has been published yet. Once the first release
+  (v0.1.0) is out, the module and the NuGet package are distributed
+  as described in *Installing*; until then, build from source.
 
 ## Development
 
