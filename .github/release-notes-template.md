@@ -11,7 +11,7 @@ MaterialX for C# / .NET, powered by WebAssembly — generated typed bindings for
 ### Assets
 
 - `mtlx.wasm.br` — the module, brotli q11 ({{MODULE_BR_SIZE}} bytes). Uncompressed: {{MODULE_SIZE}} bytes, sha256 `{{MODULE_SHA256}}` (also in the attached `mtlx.wasm.sha256`).
-- `MtlxWasmSharp.{{VERSION}}.nupkg` — the NuGet package with the same module bundled under `runtimes/any/native`; on nuget.org as well when the release run had the API key configured.
+- `MtlxWasmSharp.{{VERSION}}.nupkg` — the NuGet package with the same module bundled under `runtimes/any/native`; on nuget.org as well (published via NuGet Trusted Publishing from the same run).
 
 In a clone of this repo, fetch and verify the module with:
 
