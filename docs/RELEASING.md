@@ -75,7 +75,10 @@ Before tagging:
    being prepared; fix any staleness before tagging. (This step
    exists because a sibling project's published notes once kept
    two stale lines after its template was fixed.)
-3. Make sure CI is green on `main` at that commit.
+3. Add the new version's section to `CHANGELOG.md` (Keep a
+   Changelog categories), covering the same ground as the release
+   notes, and move any `Unreleased` entries into it.
+4. Make sure CI is green on `main` at that commit.
 
 Then tag and push:
 
