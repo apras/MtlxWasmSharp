@@ -90,6 +90,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      # build.sh / build-full.sh run the resource generator, a
+      # file-based C# program (native/gen_resources.cs).
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
       # build-full.sh compresses the module with python3-brotli.
       - name: Install Python brotli
         run: pip install brotli

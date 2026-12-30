@@ -22,7 +22,11 @@ if [ ! -f install-full/lib/libMaterialXGenSlang.a ]; then
 fi
 
 echo "=== embedding libraries ==="
-python3 native/gen_resources.py src-mtlx/libraries native/embedded_resources.h
+# gen_resources.cs is a file-based C# program (no project file);
+# prefer the user-local SDK when present; CI provisions one on PATH.
+# (file-based programs need .NET 10+; a system dotnet may be older)
+if [ -x "$HOME/.dotnet/dotnet" ]; then export PATH="$HOME/.dotnet:$PATH"; fi
+dotnet run native/gen_resources.cs -- src-mtlx/libraries native/embedded_resources.h
 
 echo "=== exports ==="
 {

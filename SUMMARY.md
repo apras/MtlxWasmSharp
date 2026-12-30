@@ -30,7 +30,7 @@ Same shape as UsdWasmSharp, reused wherever it fits:
   records). One target is unreachable: `OcioColorManagementSystem`
   (its header is entirely `#ifdef MATERIALX_BUILD_OCIO`; OCIO is not
   installed).
-- **Generator** (`generator/gen_mxapi.py`, Python): model → C ABI
+- **Generator** (`generator/gen_mxapi.cs`, file-based C#): model → C ABI
   shim (`generated/shim_generated.cpp`) + typed C# facade
   (`generated/Generated.cs`) + `coverage.json` + `exports.txt`.
   Conventions mirror the USD facade: handle-based objects with a
@@ -159,7 +159,7 @@ build-backends.sh   MaterialX -> install-full (all Gen backends)
 build-full.sh       full module -> out-full/mtlx.wasm (+ .br)
 generate.sh         extractor + generator (env: MX_INSTALL_DIR,
                     MX_COMPONENTS; defaults = spike configuration)
-generator/          prepare_inventory.py, gen_mxapi.py
+generator/          prepare_inventory.cs, gen_mxapi.cs (file-based C#)
 generated/          model.json, shim_generated.cpp, Generated.cs,
                     coverage.json, exports.txt
 native/             mx_shim.cpp (spike), mx_common.h, mx_runtime.cpp
