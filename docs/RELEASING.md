@@ -31,7 +31,7 @@ Version figures are recorded in more places than the version
 table. This is the complete set: when a source of truth changes
 (a version bump, a MaterialX/Wasmtime/Emscripten pin change),
 **every** row below must be updated, and
-`bash scripts/check-version-stamps.sh` must pass (it enforces the
+`dotnet run scripts/check-version-stamps.cs` must pass (it enforces the
 automatable subset).
 
 Sources of truth:
@@ -68,7 +68,7 @@ Before tagging:
 1. Land every change for the release on `main`, with the full
    "Version stamp set" above updated (`<Version>` in the csproj
    must equal the tag being created, without the `v`), and
-   `bash scripts/check-version-stamps.sh` passing.
+   `dotnet run scripts/check-version-stamps.cs` passing.
 2. Review `.github/release-notes-template.md` **in full** against
    the current README and SUMMARY.md — every number, limit, and
    verification description in the template must match the release
