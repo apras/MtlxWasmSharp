@@ -164,9 +164,12 @@ generated/          model.json, shim_generated.cpp, Generated.cs,
                     coverage.json, exports.txt
 native/             mx_shim.cpp (spike), mx_common.h, mx_runtime.cpp
 src/MtlxWasmSharp/   MxRuntime.cs, MxTypes.cs, Generated.cs
-tests/              MxFullApiTests (26 checks vs the Python oracle)
+tests/              MtlxWasmSharp.Tests (xUnit v3: API checks vs
+                    the Python oracle + discovery scenarios);
+                    MxDiscoveryTests (discovery probe program)
 oracle/             oracle.py (spike), oracle_full.py (this work)
-run-tests.sh        oracle -> build -> spike regression x2 -> suite
+run-tests.sh        oracle -> build -> spike regression x2 ->
+                    dotnet test
 ```
 
 ## How to run

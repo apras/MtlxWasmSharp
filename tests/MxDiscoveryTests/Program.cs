@@ -1,7 +1,9 @@
-// MxDiscoveryTests: verify Mx.Initialize() auto-discovery
-// (MxRuntime.Load()) in the arrangement the runner script set up.
-// Each scenario runs in its own process (the runtime is a singleton)
-// from a fresh copy of this program's build output.
+// MxDiscoveryTests: probe for Mx.Initialize() auto-discovery
+// (MxRuntime.Load()). The xUnit suite (tests/MtlxWasmSharp.Tests,
+// DiscoveryTests) runs this program as a child process, once per
+// scenario, in an arrangement it sets up: each scenario runs in its
+// own process (the runtime is a singleton) from a fresh copy of the
+// test build output.
 // Usage: MxDiscoveryTests expect-load | expect-missing
 using MtlxWasmSharp;
 

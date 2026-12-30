@@ -11,8 +11,9 @@
 #
 # Job 2 (test, Linux): download that exact artifact and run the
 # full local gate, ./run-tests.sh -- the Python-wheel oracle, the
-# spike regression against both modules, the generated-API suite
-# (26 checks), and the module auto-discovery scenarios. The oracle
+# spike regression against both modules, and the xUnit suite
+# (generated-API checks against the oracle, plus the module
+# auto-discovery scenarios). The oracle
 # environment is a venv with the official MaterialX wheel, created
 # on the fly (oracle/venv is gitignored).
 #
@@ -196,7 +197,7 @@ jobs:
         if: failure()
         run: |
           [ -f run-tests.log ] || exit 0
-          grep -E "\[FAIL\]|error|Error" run-tests.log | head -n 8 | \
+          grep -E "\[FAIL\]|Failed |Failed!|error|Error" run-tests.log | head -n 8 | \
             sed "s/%/%25/g" | cut -c1-230 | \
             while IFS= read -r line; do printf "::error::%s\n" "$line"; done
           tail -n 10 run-tests.log | sed "s/%/%25/g" | cut -c1-230 | \

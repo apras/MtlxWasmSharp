@@ -17,6 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `scripts/check-version-stamps.sh` is now the file-based C# program
   `scripts/check-version-stamps.cs` (run with `dotnet run`); the checks
   and output are unchanged.
+- The test suite runs on xUnit v3 (`tests/MtlxWasmSharp.Tests`,
+  executed with `dotnet test`): the generated-API checks against the
+  Python oracle (the former console runner's 26 checks; the aggregate
+  values round-trip is now one case per value type) and the module
+  auto-discovery scenarios, which the suite runs as child processes
+  of the `MxDiscoveryTests` probe. `run-tests.sh` remains the full
+  gate (oracle, spike regression, then `dotnet test`).
 
 ## [0.1.0] - 2026-12-25
 

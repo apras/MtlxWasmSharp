@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/MtlxWasmSharp/MtlxWasmSharp.csproj" />
+    <!-- The discovery tests run this probe as a child process from a
+         fresh copy of the test output; referencing the project makes
+         `dotnet test` build it and place its assembly (with its
+         runtimeconfig) next to the tests. -->
+    <ProjectReference Include="../MxDiscoveryTests/MxDiscoveryTests.csproj" />
+  </ItemGroup>
+</Project>
